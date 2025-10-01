@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Employees CRUD</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <header>
+    <h1>Proyecto Final Sistema RH</h1>
+    <nav>
+      <a href="/docs" target="_blank" rel="noopener">🔎 Swagger Docs</a>
+      <span id="env-widget" class="env-widget" aria-live="polite" title="Zona horaria y temperatura actual"></span>
+      </span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="nuevo-emp">
+      <h2 id="nuevo-emp">Nuevo empleado</h2>
+      <form id="create-form" autocomplete="off">
+        <div class="grid">
+          <label>
+            Nombre
+            <input name="first_name" required />
+          </label>
+          <label>
+            Apellido
+            <input name="last_name" required />
+          </label>
+          <label>
+            Género
+            <select name="gender" required>
+              <option value="">—</option>
+              <option value="M">M</option>
+              <option value="F">F</option>
+            </select>
+          </label>
+          <label>
+            Nacimiento
+            <input type="date" name="birth_date" required />
+          </label>
+          <label>
+            Fecha de contratación
+            <input type="date" name="hire_date" required />
+          </label>
+          <label for="dept_no">Departamento:
+            <select id="dept_no" name="dept_no">
+              <option value="">-Selecciona un departamento-</option>
+            </select>
+          </label>
+          <label>
+            Salario
+            <input id = "salary" type="salary" name="salary" required />
+          </label>
+        </div>
+        <button type="submit">Crear</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="lista-emp">
+      <div class="row">
+        <h2 id="lista-emp">Empleados</h2>
+        <div class="search">
+          <input id="q" placeholder="Buscar por nombre o apellido" />
+          <button id="btn-search">Buscar</button>
+        </div>
+      </div>
+
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Género</th>
+            <th>Nacimiento</th>
+            <th>Contratación</th>
+            <th>Nombre Depto</th>
+            <th>Salario</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="pager" role="navigation" aria-label="Paginación">
+        <button id="prev" aria-label="Página anterior">«</button>
+        <span id="page-info" aria-live="polite"></span>
+        <button id="next" aria-label="Página siguiente">»</button>
+      </div>
+    </section>
+
+  
+    <section class="card" aria-labelledby="salaries">
+      <div class="row">
+        <h2 id="top-salaries">Primeros 10 Empleados con Mayor Sueldo</h2>
+      </div>
+      <table id="tbl2">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Salario</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card" aria-labelledby="salaries">
+      <div class="row">
+        <h2 id="low-salaries">Primeros 10 Empleados con Menor Sueldo</h2>
+      </div>
+      <table id="tbl3">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Salario</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+
+    
+
+  </main>
+
+  <dialog id="edit-dialog" aria-labelledby="titulo-dialogo">
+    <form id="edit-form" method="dialog">
+      <h3 id="titulo-dialogo">Editar empleado</h3>
+      <input type="hidden" name="emp_no" />
+      <div class="grid">
+        <label>
+          Nombre
+          <input name="first_name" required />
+        </label>
+        <label>
+          Apellido
+          <input name="last_name" required />
+        </label>
+        <label>
+          Género
+          <select name="gender" required>
+            <option value="M">M</option>
+            <option value="F">F</option>
+          </select>
+        </label>
+        <label>
+          Nacimiento
+          <input type="date" name="birth_date" required />
+        </label>
+        <label>
+          Contratación
+          <input type="date" name="hire_date" required />
+        </label>
+      </div>
+      <menu>
+        <button value="cancel" type="button">Cancelar</button>
+        <button id="btn-save" value="default">Guardar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>
